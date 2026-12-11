@@ -83,6 +83,17 @@ gh stack top                    # return to where you were
 gh stack push
 ```
 
+- **Building on an open PR that is not in a stack yet:** adopt its branch as the bottom layer, so
+  both PRs land in one stack on the real trunk. Do not pass the PR branch as `--base`: `--base`
+  sets the trunk, so the open PR stays outside the stack and only the new branch becomes a layer.
+
+```bash
+gh stack init feat/auth feat/api  # feat/auth has the open PR; feat/api is created on top of it
+```
+
+If the PR branch was already passed as `--base`, run `gh stack unstack` and `init` again with both
+branches.
+
 ## Core loop
 
 ```bash
